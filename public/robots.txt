@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://om-electricals-smoky.vercel.app/sitemap.xml
