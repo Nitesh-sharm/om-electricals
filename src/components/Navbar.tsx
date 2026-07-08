@@ -13,14 +13,39 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
   const scrollTo = (id: string) => {
+
     setIsMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  
+    setTimeout(() => {
+  
+      const element = document.getElementById(id);
+  
+      if (element) {
+  
+        const navbarHeight = 90;
+  
+        const elementPosition =
+          element.getBoundingClientRect().top +
+          window.scrollY;
+  
+        window.scrollTo({
+          top: elementPosition - navbarHeight,
+          behavior: "smooth",
+        });
+  
+      }
+  
+    }, 300);
+  
   };
+  // const scrollTo = (id: string) => {
+  //   setIsMobileMenuOpen(false);
+  //   const element = document.getElementById(id);
+  //   if (element) {
+  //     element.scrollIntoView({ behavior: 'smooth' });
+  //   }
+  // };
 
   const navLinks = [
     { name: 'Home', id: 'home' },
